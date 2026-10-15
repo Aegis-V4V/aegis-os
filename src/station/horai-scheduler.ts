@@ -26,10 +26,32 @@ interface CacheEntry {
 class HoraiScheduler {
   private schedules = new Map<string, ScheduledItem[]>();
   private scheduleCache = new Map<string, CacheEntry>();
+  private aetherRooms = new Map<string, string>(); // roomId -> stationId
   
   public cacheHits = 0;
   public cacheMisses = 0;
   private cacheTtlMs = 10000; // 10s TTL for validation testing
+
+  /**
+   * Binds an Agora room to an Aether continuous synchronized station.
+   */
+  public bindAetherRoom(roomId: string, stationId: string): void {
+    this.aetherRooms.set(roomId, stationId);
+  }
+
+  /**
+   * Unbinds an Agora room from an Aether station.
+   */
+  public unbindAetherRoom(roomId: string): void {
+    this.aetherRooms.delete(roomId);
+  }
+
+  /**
+   * Returns the bound Aether stationId for a room, if any.
+   */
+  public getAetherRoomStation(roomId: string): string | undefined {
+    return this.aetherRooms.get(roomId);
+  }
 
   /**
    * Adds an item to the linear playout schedule for a specific room.
@@ -93,6 +115,13 @@ class HoraiScheduler {
    * Auto-transitions tracks on time and handles room opening/playback changes.
    */
   public checkPlayout(roomId: string, timestamp: number = Date.now()): void {
+    const aetherStationId = this.aetherRooms.get(roomId);
+    if (aetherStationId) {
+      const { aetherSyncEngine } = require('./aether-sync');
+      aetherSyncEngine.syncRoom(roomId, timestamp);
+      return;
+    }
+
     const activeItem = this.getScheduledItem(roomId, timestamp);
     
     if (activeItem) {

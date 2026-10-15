@@ -1,5 +1,6 @@
 import WebSocket from 'ws';
 import { isEpisodeSeen, markEpisodeSeen } from '../db/database';
+import { recordPodpingEvent } from './podping-dedupe';
 
 const AEGIS_OS_WS_URL = process.env.AEGIS_OS_WS_URL ?? 'ws://67.205.162.200:3000';
 const RECONNECT_DELAY_MS = 10_000;
@@ -51,12 +52,21 @@ export function startPodpingConsumer(callback: PodpingCallback): void {
               description: drop.description ?? null,
             };
 
+            // Use tx_id if present in drop or derive a deterministic synthetic tx_id
+            const txId = (drop as any).tx_id || (drop as any).txId || `podping-${drop.url}-${Math.floor(Date.now() / 3_600_000)}`;
+            const isFreshTx = recordPodpingEvent({
+              tx_id: txId,
+              podping_reason: (drop as any).reason || 'update',
+              iri: drop.url,
+              received_at: Date.now()
+            });
+
             // Use a synthetic GUID based on URL + current hour to avoid
             // flooding if the same feed pings multiple times in an hour.
             // The episode poller uses real GUIDs for accurate dedup.
             const syntheticGuid = `podping-${drop.url}-${Math.floor(Date.now() / 3_600_000)}`;
 
-            if (!isEpisodeSeen(drop.url, syntheticGuid)) {
+            if (isFreshTx && !isEpisodeSeen(drop.url, syntheticGuid)) {
               markEpisodeSeen(drop.url, syntheticGuid);
               void callback(event);
             }

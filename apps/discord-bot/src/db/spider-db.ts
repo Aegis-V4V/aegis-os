@@ -33,6 +33,13 @@ export interface TimetableItemPersisted {
   duration: number;
 }
 
+export interface PodpingEventPersisted {
+  tx_id: string;
+  podping_reason: string;
+  iri: string;
+  received_at: number;
+}
+
 let spiderDbInstance: DatabaseSync | null = null;
 let currentDbPath: string | null = null;
 
@@ -74,6 +81,14 @@ export function getSpiderDb(): DatabaseSync {
         duration     INTEGER NOT NULL,
         PRIMARY KEY (room_id, id)
       );
+
+      CREATE TABLE IF NOT EXISTS podping_events (
+        tx_id TEXT PRIMARY KEY,
+        podping_reason TEXT,
+        iri TEXT,
+        received_at INTEGER
+      );
+      CREATE INDEX IF NOT EXISTS idx_podping_iri ON podping_events (iri);
     `);
   }
 

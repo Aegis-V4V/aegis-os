@@ -20,7 +20,8 @@ export type AgoraRoomEvent =
   | { type: 'PLAY'; hostPositionMs: number; hostUserId: string }
   | { type: 'PAUSE'; hostPositionMs: number; hostUserId: string }
   | { type: 'SEEK'; hostPositionMs: number; hostUserId: string }
-  | { type: 'TRACK_CHANGE'; feedUrl: string; episodeGuid: string; episodeTitle: string };
+  | { type: 'TRACK_CHANGE'; feedUrl: string; episodeGuid: string; episodeTitle: string }
+  | { type: 'AETHER_SYNC'; trackGuid: string; uri: string; positionMs: number; syncTimestampUtc: number };
 
 export interface AgoraRoom {
   roomId: string; // Maps to Discord Guild/Channel ID or unique room identifier
@@ -339,6 +340,33 @@ class AgoraRoomManager {
     }
     persistRoomPlaybackState(room);
     return room;
+  }
+
+  /**
+   * Broadcast an Aether SYNCED cohort playhead update to the room.
+   */
+  public broadcastAetherSync(
+    roomId: string,
+    syncData: { trackGuid: string; uri: string; positionMs: number; syncTimestampUtc: number }
+  ): void {
+    let room = this.rooms.get(roomId);
+    if (!room) {
+      room = this.initializeEpisodeRoom(roomId, syncData.uri, syncData.trackGuid, 'Aether Station Cohort');
+    }
+
+    room.episodeGuid = syncData.trackGuid;
+    room.playbackPositionMs = syncData.positionMs;
+    room.playbackLastUpdatedAt = syncData.syncTimestampUtc;
+    room.isPlaying = true;
+    persistRoomPlaybackState(room);
+
+    this.emitEvent(roomId, {
+      type: 'AETHER_SYNC',
+      trackGuid: syncData.trackGuid,
+      uri: syncData.uri,
+      positionMs: syncData.positionMs,
+      syncTimestampUtc: syncData.syncTimestampUtc
+    }, room);
   }
 
   /**

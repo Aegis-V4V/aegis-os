@@ -1,4 +1,4 @@
-// Aegis OS | Skills Panel — Root Panel Stub
+// Aegis OS | Skills Panel: Root Panel Stub
 // STUB: mounts skill cards, exposes install slot.
 // See docs/aegis-os-integrations-spec.md §3
 

@@ -1,58 +1,63 @@
 # Aegis OS
 
-[![Namespace](https://img.shields.io/badge/namespace-Aegis--V4V-1B4F72)](https://alanwoodyard.com)
-[![Stack](https://img.shields.io/badge/stack-Node_Express_%2B_dhive_%2B_DuckDB-1A5276)](https://alanwoodyard.com)
-[![IP](https://img.shields.io/badge/IP-open__core_%7C_Apache--2.0-196F3D)](https://alanwoodyard.com)
-
 [Alan Woodyard](https://alanwoodyard.com)
 
-## System Role
+Public page: [site/index.html](site/index.html)
 
-Aegis OS is the Value4Value audio streaming and Podcasting 2.0 ingest system. It scores shows, watches Podping, and runs the Aether playout queue, with Hive transfers as the value path.
+Social card: [site/og-image.png](site/og-image.png), 1200 by 630. `og:image` and `twitter:image` use `https://aegis-os.space/og-image.png`. Rebuild the page with `npm run build:site`.
 
-Registered tagline: Podcasting 2.0 scorecard, Podping spider, and Aether playout queue. Harvest maturity: working core (11,697 implementation LOC, 1,836 test LOC).
+Repository: [https://github.com/Aegis-V4V/aegis-os](https://github.com/Aegis-V4V/aegis-os)
 
-## Audited Architecture & Runtime
+## Architecture
 
-npm root `aegis-console` 1.0.0 (`build`, `test`). Application package `apps/aegis-os` 3.0.0.
+Aegis OS scores Podcasting 2.0 feeds, records Podping notices, and runs a Value4Value playout queue. The pieces below are the files already in this repository.
 
-Node dependencies harvested: `express`, `@hiveio/dhive`, `duckdb`, `axios`, `ws`, `pg`, `sqlite3`, `fast-xml-parser`, `node-cron`, `cors`, `express-basic-auth`, `dotenv`. Catalog stack also names Node 24 native `node:sqlite` (`DatabaseSync` ABI 137) and TypeScript. The harvested server imports include both `sqlite3` and `pg`; DuckDB is the analytical store (`duckdb` on Node, and `duckdb` on the Python package).
+### Podcasting 2.0
 
-Python workspace member `apps/aegis-os` (`flask`, `requests`, `duckdb`): `audit_brain.py`, `brain_api.py`, `reaper.py`, `scout.py`, `data_pipeline.js` beside them. Frontend: Vite under `apps/aegis-os/frontend`. Discord bot: `apps/discord-bot` (`discord.js`, `express-session`, `sql.js`).
+`apps/aegis-os` is the harvest and score package. `scout.py` and `spider.js` collect feeds. `server.js` and `api.js` serve the scorecard. `src/validator_v4v.js` reads podcast XML with `fast-xml-parser`. The Express server already exposes `GET /health`, `GET /api/search`, `GET /api/scan`, and the value routes for invoice, deposit, boost, PayPal, and Strike.
 
-Hive reads and broadcasts go through `@hiveio/dhive`. Podcast XML goes through `fast-xml-parser`. WebSockets (`ws`) carry live playout signals.
+### Podping
 
-## CLI / API Surface
+`src/ingest/podping-dedupe.ts` writes each Podping notice into the spider sqlite file. Inserts use `node:sqlite` with `ON CONFLICT` so a repeated transaction id is ignored. `tests/podping_dedupe.test.ts` checks that behavior with an in-memory `DatabaseSync`.
 
-npm scripts: root `build`, `test`; app `build`, `setup`, `start`, `test`, `postinstall`; frontend `dev`, `build`, `preview`; bot `dev`, `start`, `deploy-commands`.
+### Value4Value
 
-HTTP routes harvested from the API:
+`apps/aegis-os/server.js` talks to Hive through `@hiveio/dhive`. Boost, deposit, invoice, PayPal, and Strike routes are the value edge on that same server. Payment credentials stay in the deployment environment. They are not stored in this repository.
 
-- `GET /health`
-- `GET /api/random-top`
-- `GET /api/search`
-- `GET /api/scan`
-- `POST /api/invoice`
-- `POST /api/login`
-- `POST /api/deposit`
-- `POST /api/paypal/create-order`
-- `POST /api/paypal/capture-order`
-- `POST /api/strike/create-invoice`
-- `POST /api/strike/check-status`
-- `POST /api/boost`
-- `POST /api/support-aegis`
-- `POST /api/boost-artist`
-- `POST /api/verify-ledger`
-- `POST /api/pay-basic-scan`
-- `POST /api/report-email`
-- `GET /api/auth/login`
-- `GET /api/auth/callback`
-- `GET /api/auth/user`
+### Aether playout
 
-Value routes (`boost`, `deposit`, `invoice`, PayPal, Strike) are the V4V edge. `verify-ledger` checks a Hive-side claim. Search and scan serve the Podcasting 2.0 scorecard.
+`src/sync/aether-sync.ts` computes the wall-clock playhead for a station. `src/station/horai-scheduler.ts` stores the room timetable. `src/station/agora-room.ts` holds the listening room. Those modules persist through `src/db/spider-db.ts`, which re-exports the sqlite helpers in `apps/discord-bot/src/db/spider-db.ts`.
 
-## Operational Boundaries
+## What is in the tree
 
-Public open core, Apache-2.0. Podcast metadata ingest is the open path. Payment credentials for PayPal and Strike belong in the environment of the deployment, not in the repository.
+- `apps/aegis-os`: Node server, Python scout and brain API, Vite frontend. Python dependencies are `flask`, `requests`, and `duckdb` in `apps/aegis-os/pyproject.toml`.
+- `apps/discord-bot`: Discord bot for listening rooms, Podcast Index, and boosts.
+- `site/`: public page for this repository. `site/site.json` records the owner and repository links. `site/og-image.png` is the 1200 by 630 social card.
+- `web/portal`: Pod Assay at `podassay.space`. It stays parked and separate from the Aegis page.
+- `ops/aegis-brain-api.service` and `ops/aegis-scout.service`: unit files for the brain API and the scout. This repository does not install them.
 
-Hive account authority stays with the operator who holds the keys. This service posts transfers it was asked to post. It does not custody a listener's keys inside the scorecard database. DuckDB and SQLite files are local analytical and session stores. Postgres (`pg`) is the optional shared store where a deployment has already chosen one.
+## Tests
+
+From the repository root:
+
+```
+node --test
+```
+
+That runs `tests/aether_sync.test.ts` and `tests/podping_dedupe.test.ts`.
+
+The app package has a separate script:
+
+```
+npm test --workspace aegis-os
+```
+
+## Deploy and DNS still outside this repository
+
+This change does not deploy. Do the following on the host and at the DNS provider.
+
+1. Check out the reviewed commit on the operator host at `/home/aewoodyard/repos/aegis-console`.
+2. Create `/home/aewoodyard/repos/aegis-console/.venv` and install the dependencies declared in `apps/aegis-os/pyproject.toml`. This repository has no Python lockfile, so that install is not reproducible from git alone.
+3. Copy `ops/aegis-brain-api.service`, `ops/aegis-scout.service`, and `apps/discord-bot/ops/aegis-pod-bot.service` into `/etc/systemd/system/`. Run `systemctl daemon-reload`, then start each unit on its own and check its journal.
+4. Publish the files in `site/` as the document root for `aegis-os.space`. The social tags use `https://aegis-os.space/og-image.png`. This repository does not contain a DNS zone for that name.
+5. Leave `podassay.space` parked. The registrar is Hover and the DNS authority is Cloudflare. The records are in `web/portal/docs/dns.md`. Do not point that name at the Aegis page.

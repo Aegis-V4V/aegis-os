@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
+    "build:site": "node scripts/build-site.mjs",
     "test": "npm test --workspaces --if-present"
   },
   "engines": {
@@ -22,6 +23,6 @@
     "discord-bot",
     "podcast-index"
   ],
-  "author": "Aegis OS",
+  "author": "Alan Woodyard",
   "license": "Apache-2.0"
 }

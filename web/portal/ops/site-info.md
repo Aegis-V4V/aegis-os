@@ -1,5 +1,5 @@
 ---
-title: "Site Info — podassay.space"
+title: "Site Info: podassay.space"
 domain: podassay.space
 updated_at: "2026-05-23"
 type: ops-guide
@@ -31,4 +31,4 @@ Parked. Hover hosted email only.
 
 ## Related Repos
 
-- [stax-mail](https://github.com/woodyardae/stax-mail) — DNS management, Cloudflare migration scripts, full domain registry
+- [stax-mail](https://github.com/woodyardae/stax-mail): DNS management, Cloudflare migration scripts, full domain registry

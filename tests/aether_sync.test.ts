@@ -9,9 +9,9 @@ describe('Aether SYNCED Engine Suite', () => {
   it('calculates deterministic track playback offset against UTC wall-clock', () => {
     const trackStartUtcMs = 1700000000000;
     const nowUtcMs = 1700000045000; // 45 seconds into playout
-    const positionSec = calculateTrackPosition(nowUtcMs, trackStartUtcMs);
+    const positionMs = calculateTrackPosition(nowUtcMs, trackStartUtcMs);
 
-    assert.equal(positionSec, 45);
+    assert.equal(positionMs, 45000);
   });
 
   it('programs and retrieves linear playout items via Horai Scheduler', () => {

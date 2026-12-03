@@ -1,4 +1,4 @@
-// Aegis OS | Skills Panel — Local Skill List Loader Stub
+// Aegis OS | Skills Panel: Local Skill List Loader Stub
 // STUB: reads from a local JSON manifest. No network fetch.
 // See docs/aegis-os-integrations-spec.md §3
 
@@ -19,7 +19,7 @@
  * @returns {Skill[]}
  */
 export function getLocalSkills() {
-  // Stub data — replace with API call in implementation batch
+  // Stub data: replace with API call in implementation batch
   return [
     {
       name: 'web-search',
@@ -48,7 +48,7 @@ export function getLocalSkills() {
     {
       name: 'legacy-parser',
       version: '0.1.0',
-      description: 'Legacy document parser — reference only.',
+      description: 'Legacy document parser. Reference only.',
       license: 'unknown',
       enabled: false,
       tags: ['legacy'],

@@ -1,5 +1,5 @@
 ---
-title: "Email Config — podassay.space"
+title: "Email Config: podassay.space"
 domain: podassay.space
 updated_at: "2026-05-23"
 email_provider: Hover Hosted Email

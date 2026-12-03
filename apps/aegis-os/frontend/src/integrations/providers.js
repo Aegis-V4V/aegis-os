@@ -1,4 +1,4 @@
-// Aegis OS | Integrations Panel — Provider Registry
+// Aegis OS | Integrations Panel: Provider Registry
 // STUB: static list only. No live auth, no tokens.
 // See docs/aegis-os-integrations-spec.md §1.1
 

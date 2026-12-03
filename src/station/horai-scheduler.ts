@@ -1,9 +1,9 @@
-import { agoraRoomManager } from './agora-room';
+import { agoraRoomManager } from './agora-room.ts';
 import {
   persistTimetableItem,
   loadRoomTimetable,
   deleteRoomTimetable
-} from '../db/spider-db';
+} from '../db/spider-db.ts';
 
 export interface ScheduledItem {
   id: string;
@@ -56,8 +56,22 @@ class HoraiScheduler {
   /**
    * Adds an item to the linear playout schedule for a specific room.
    */
-  public addScheduledItem(roomId: string, item: ScheduledItem): void {
-    persistTimetableItem(roomId, item);
+  public addScheduledItem(roomId: string, item: ScheduledItem & { durationMs?: number; id?: string }): void {
+    const duration = item.duration ?? item.durationMs;
+    if (duration == null || Number.isNaN(duration)) {
+      throw new Error('Scheduled item requires duration or durationMs.');
+    }
+
+    const stored: ScheduledItem = {
+      id: item.id || `${roomId}:${item.episodeGuid}:${item.startTime}`,
+      title: item.title,
+      feedUrl: item.feedUrl,
+      episodeGuid: item.episodeGuid,
+      startTime: item.startTime,
+      duration,
+    };
+
+    persistTimetableItem(roomId, stored);
 
     const list = loadRoomTimetable(roomId);
     this.schedules.set(roomId, list);

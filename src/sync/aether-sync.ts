@@ -1,7 +1,7 @@
 ﻿import { XMLParser } from 'fast-xml-parser';
-import { agoraRoomManager } from './agora-room';
-import { horaiScheduler } from '../station/horai-scheduler';
-import { persistRoomPlaybackState } from '../db/spider-db';
+import { agoraRoomManager } from '../station/agora-room.ts';
+import { horaiScheduler } from '../station/horai-scheduler.ts';
+import { persistRoomPlaybackState } from '../db/spider-db.ts';
 
 /**
  * Representation of a Podcasting 2.0 <podcast:remoteItem> reference.

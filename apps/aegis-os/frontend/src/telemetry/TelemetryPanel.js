@@ -1,4 +1,4 @@
-// Aegis OS | Telemetry Panel — Root Panel Stub
+// Aegis OS | Telemetry Panel: Root Panel Stub
 // STUB: structure only. Reads from telemetry-client read contract.
 // See docs/aegis-os-integrations-spec.md §4
 
@@ -54,7 +54,7 @@ function renderTelemetry(container, data) {
 
   const costDisplay = data.estimated_cost_usd !== null
     ? `$${data.estimated_cost_usd.toFixed(4)}`
-    : '—';
+    : 'n/a';
 
   const modelRows = (data.models || [])
     .map(m => `<div class="telemetry-model-row">

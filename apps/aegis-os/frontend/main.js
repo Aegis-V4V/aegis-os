@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   fetch(`${BRAIN_API}/api/scout/status`)
     .then(r => r.json())
     .then(data => { scoutToggle.checked = data.active; })
-    .catch(() => console.warn('[SYSTEM] Brain API unreachable — scout toggle state unknown.'));
+    .catch(() => console.warn('[SYSTEM] Brain API unreachable: scout toggle state unknown.'));
 
   scoutToggle.addEventListener('change', async () => {
     scoutToggle.disabled = true;
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initNostr();
   initWebSocket();
 
-  // 3. Listen for Tuning Changes — filter live feed by channel
+  // 3. Listen for Tuning Changes: filter live feed by channel
   window.addEventListener('channelChange', (e) => {
     if (e.detail.name !== currentChannel) {
       currentChannel = e.detail.name;

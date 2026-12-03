@@ -1,4 +1,4 @@
-// Aegis OS | Integrations Panel — Root Panel Stub
+// Aegis OS | Integrations Panel: Root Panel Stub
 // STUB: mounts provider cards, reads status from local API.
 // See docs/aegis-os-integrations-spec.md §1, §2
 

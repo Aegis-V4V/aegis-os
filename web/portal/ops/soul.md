@@ -24,7 +24,7 @@ The spirit of the repo is:
 * **Calm:** Low surprise, thoughtful execution, high-signal alerts.
 * **Clean:** Strict root hygiene, organized folder trees, standardized formats.
 * **Deliberate:** Bounded task execution, structured checkpoints, reviewable changes.
-* **Durable:** Resumable, robust, and permanent records.
+* **Durable:** Resumable and permanent records.
 * **Respectful:** High-value digests tailored for a busy human supervisor.
 
 ---
@@ -34,7 +34,7 @@ The spirit of the repo is:
 These rules are absolute, enforceable, and must be followed by every agent:
 
 1. **Root is Sacred and Sparse:**
-   * Root is the ultimate entrypoint layer. Loose files in root are strictly restricted to core system files (`stax.py`, `README.md`, `.cursorrules`, `.gitignore`).
+   * Root is the entrypoint layer. Loose files in root are strictly restricted to core system files (`stax.py`, `README.md`, `.cursorrules`, `.gitignore`).
    * **No databases in root.** (Move indexing db to `ops/stax_index.db` or relational databases to `/data`).
    * **No generated assets in root.**
    * **No scratch scripts in root.**

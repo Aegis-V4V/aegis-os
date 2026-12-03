@@ -1,5 +1,5 @@
 ---
-title: "Initial Setup — podassay.space"
+title: "Initial Setup: podassay.space"
 domain: podassay.space
 date: "2026-05-23"
 type: run-brief

@@ -1,6 +1,6 @@
-// Aegis OS | Telemetry Panel — Read Contract Client Stub
+// Aegis OS | Telemetry Panel: Read Contract Client Stub
 // STUB: defines the read contract only. Does NOT emit telemetry.
-// Emitter lives in existing backend telemetry source — do NOT duplicate.
+// Emitter lives in existing backend telemetry source: do NOT duplicate.
 // See docs/aegis-os-integrations-spec.md §4
 
 /**

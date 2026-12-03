@@ -7,7 +7,7 @@ updated_at: "2026-05-23"
 type: site-readme
 ---
 
-> **Staged Shell** ? Domain: `podassay.space` ? STAX Lifecycle: `Active ? Planning` ? [Governance](.orchestration/agent-instructions.md)
+> Staged shell for `podassay.space`. Lifecycle: active, planning. [Governance](.orchestration/agent-instructions.md)
 >
 > This repository is an intentional staged shell awaiting content and deployment decisions.
 

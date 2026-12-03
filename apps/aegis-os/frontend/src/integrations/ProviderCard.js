@@ -1,6 +1,6 @@
-// Aegis OS | Integrations Panel — Provider Card Stub
+// Aegis OS | Integrations Panel: Provider Card Stub
 // STUB: structure only. No implementation.
-// See docs/aegis-os-integrations-spec.md §1.2–1.3
+// See docs/aegis-os-integrations-spec.md section 1.2-1.3
 
 /**
  * Creates a provider card DOM element.

@@ -1,10 +1,9 @@
-import { type Client } from 'discord.js';
 import {
   persistRoomPlaybackState,
   loadRoomPlaybackState,
   loadAllRoomPlaybackStates,
   removeRoomPlaybackState
-} from '../db/spider-db';
+} from '../db/spider-db.ts';
 
 export interface AgoraListener {
   userId: string;

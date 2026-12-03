@@ -1,0 +1,13 @@
+{
+  "name": "Aegis OS",
+  "owner": "Alan Woodyard",
+  "ownerUrl": "https://alanwoodyard.com",
+  "repository": "https://github.com/Aegis-V4V/aegis-os",
+  "publicUrl": "https://aegis-os.space/",
+  "description": "Aegis OS scores Podcasting 2.0 feeds, records Podping notices, and runs a Value4Value playout queue.",
+  "directory": "site",
+  "image": "og-image.png",
+  "imageWidth": 1200,
+  "imageHeight": 630,
+  "imageAlt": "Aegis OS, maintained by Alan Woodyard"
+}

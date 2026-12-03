@@ -1,4 +1,4 @@
-import { getSpiderDb, type PodpingEventPersisted } from '../db/spider-db';
+import { getSpiderDb, type PodpingEventPersisted } from '../db/spider-db.ts';
 
 export interface PodpingRecord {
   tx_id: string;

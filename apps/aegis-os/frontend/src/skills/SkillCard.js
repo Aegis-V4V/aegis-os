@@ -1,4 +1,4 @@
-// Aegis OS | Skills Panel — Skill Card Stub
+// Aegis OS | Skills Panel: Skill Card Stub
 // STUB: structure only. No toggle/install implementation.
 // See docs/aegis-os-integrations-spec.md §3.3
 

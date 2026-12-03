@@ -1,5 +1,5 @@
 ---
-title: "DNS Records — podassay.space"
+title: "DNS Records: podassay.space"
 domain: podassay.space
 updated_at: "2026-05-23"
 dns_authority: Cloudflare

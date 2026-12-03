@@ -57,6 +57,19 @@ body {
   text-transform: uppercase;
 }
 
+.site-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+.site-links a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
 .nav-links {
   list-style: none;
   margin-bottom: auto;

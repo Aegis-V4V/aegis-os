@@ -4,7 +4,7 @@
 
 Public page: [site/index.html](site/index.html)
 
-Social card: [site/og-image.png](site/og-image.png), 1200 by 630. `og:image` and `twitter:image` use `https://aegis-os.space/og-image.png`. Rebuild the page with `npm run build:site`.
+Social card: [site/og-image.png](site/og-image.png), 1200 by 630. `og:image` and `twitter:image` use `https://aegis-os-site.pages.dev/og-image.png`. `aegis-os.space` does not resolve, so the card stays on that Pages host. Rebuild the page with `npm run build:site`.
 
 Repository: [https://github.com/Aegis-V4V/aegis-os](https://github.com/Aegis-V4V/aegis-os)
 
@@ -59,5 +59,5 @@ This change does not deploy. Do the following on the host and at the DNS provide
 1. Check out the reviewed commit on the operator host at `/home/aewoodyard/repos/aegis-console`.
 2. Create `/home/aewoodyard/repos/aegis-console/.venv` and install the dependencies declared in `apps/aegis-os/pyproject.toml`. This repository has no Python lockfile, so that install is not reproducible from git alone.
 3. Copy `ops/aegis-brain-api.service`, `ops/aegis-scout.service`, and `apps/discord-bot/ops/aegis-pod-bot.service` into `/etc/systemd/system/`. Run `systemctl daemon-reload`, then start each unit on its own and check its journal.
-4. Publish the files in `site/` as the document root for `aegis-os.space`. The social tags use `https://aegis-os.space/og-image.png`. This repository does not contain a DNS zone for that name.
+4. Publish the files in `site/` as the document root. The social card tags use `https://aegis-os-site.pages.dev/og-image.png` while `aegis-os.space` does not resolve. This repository does not contain a DNS zone for that name.
 5. Leave `podassay.space` parked. The registrar is Hover and the DNS authority is Cloudflare. The records are in `web/portal/docs/dns.md`. Do not point that name at the Aegis page.

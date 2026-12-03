@@ -7,6 +7,7 @@
   "description": "Aegis OS scores Podcasting 2.0 feeds, records Podping notices, and runs a Value4Value playout queue.",
   "directory": "site",
   "image": "og-image.png",
+  "imageUrl": "https://aegis-os-site.pages.dev/og-image.png",
   "imageWidth": 1200,
   "imageHeight": 630,
   "imageAlt": "Aegis OS, maintained by Alan Woodyard"

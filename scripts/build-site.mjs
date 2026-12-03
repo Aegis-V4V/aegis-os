@@ -213,7 +213,9 @@ if (config.imageWidth !== 1200 || config.imageHeight !== 630) {
 }
 
 const pageUrl = new URL(config.publicUrl);
-const imageUrl = new URL(config.image, pageUrl).href;
+const imageUrl = config.imageUrl
+  ? new URL(config.imageUrl).href
+  : new URL(config.image, pageUrl).href;
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
